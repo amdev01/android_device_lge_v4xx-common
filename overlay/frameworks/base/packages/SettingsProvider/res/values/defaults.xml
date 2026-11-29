@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Shorter window/transition/animator scales. Recents app-switch on
+     Shorter window and transition scales. Recents app-switch on
      Adreno 305 spends most of its time interpolating task snapshots;
      half duration ends the animation before the GPU falls behind.
+     Nougat SettingsProvider has no animator-duration default to overlay.
 -->
 <resources>
     <fraction name="def_window_animation_scale">50%</fraction>
     <fraction name="def_window_transition_scale">50%</fraction>
-    <fraction name="def_animator_duration_scale">50%</fraction>
 </resources>
