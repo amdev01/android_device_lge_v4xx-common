@@ -107,20 +107,19 @@ PRODUCT_PACKAGES += \
     memtrack.msm8226 \
     liboverlay
 
-# Gello
-PRODUCT_PACKAGES += \
-    Gello
-
-# microG + stores. The APKs and their Android.mk live in vendor/microg
-# (amdev01/v4xx-microg-prebuilts). GmsCore is privileged so it can hold
-# FAKE_PACKAGE_SIGNATURE from the frameworks/base fork. Aurora, F-Droid,
-# GsfProxy, and Spotco IR Remote are normal system apps.
+# microG, stores, browser, and NewPipe. The APKs and their Android.mk live
+# in vendor/microg (amdev01/v4xx-microg-prebuilts). GmsCore is privileged so
+# it can hold FAKE_PACKAGE_SIGNATURE from the frameworks/base fork. Fennec
+# 143.0.3 replaces Gello: it is the last Firefox that installs on Android 7.1.
+# Aurora, F-Droid, GsfProxy, Spotco, Fennec, and NewPipe are normal system apps.
 PRODUCT_PACKAGES += \
     GmsCore \
     GsfProxy \
     AuroraStore \
     FDroid \
-    IRRemote
+    IRRemote \
+    Fennec \
+    NewPipe
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/microg/default-permissions/v4xx-microg.xml:system/etc/default-permissions/v4xx-microg.xml
