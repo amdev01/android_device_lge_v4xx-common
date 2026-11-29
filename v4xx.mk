@@ -217,7 +217,6 @@ PRODUCT_PACKAGES += \
     init.zetaw-sensor.sh \
     init.zetaw.rc \
     init.zetaw.sh \
-    init.zetaw.syspart_fixup.sh \
     init.zetaw.usb.rc \
     init.zetaw.usb.sh \
     ueventd.v4xx.rc

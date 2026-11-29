@@ -30,18 +30,9 @@ service zetaw-usb-sh /system/bin/sh /init.zetaw.usb.sh
     user root
     oneshot
 
-service zetaw-cmm-usb-sh /system/bin/sh /init.zetaw.cmm.usb.sh
-    class core
-    user root
-    oneshot
-    disabled
-
 on post-fs-data
     chown system system /sys/class/android_usb/android0/f_cdrom_storage/lun/cdrom_usbmode
     chmod 0660 /sys/class/android_usb/android0/f_cdrom_storage/lun/cdrom_usbmode
-
-on property:sys.usb.provisioned=1
-    start zetaw-cmm-usb-sh
 
 on charger
     stop bootlogo

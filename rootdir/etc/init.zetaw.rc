@@ -185,8 +185,6 @@ on post-fs-data
     chown root system /data/footprint
     chmod 0775 /data/footprint
 
-    start last_kmsg_backup
-
     mkdir /sns/cal/ 0644 system system
 
     mkdir /data/misc/bluetooth 0770 bluetooth bluetooth
@@ -277,7 +275,7 @@ on post-fs-data
 
     #Create directories for wiper services
     mkdir /data/wpstiles/ 0755 shell
-    mkdir /data/wiper 0755 gps qcom_oncrpc
+    mkdir /data/wiper 0755 gps system
 
     #Create directories for gpsone_daemon services
     mkdir /data/misc/gpsone_d 0770 system gps
@@ -329,13 +327,6 @@ on post-fs-data
     chown system system /sns
     chmod 0775 /sns
 
-# Export GPIO56 for fusion targets to enable/disable hub
-service usbhub_init /system/bin/usbhub_init
-   class late_start
-   user root
-   disabled
-   oneshot
-
 # corefile limit and ETB enabling
 on property:persist.debug.trace=1
     mkdir /data/core 0777 root root
@@ -356,11 +347,7 @@ on property:persist.debug.trace=1
     write /sys/bus/coresight/devices/coresight-etm2/enable 1
     write /sys/bus/coresight/devices/coresight-etm3/enable 1
 
-on property:ro.board.platform=msm7630_fusion
-    start usbhub_init
-
 on property:bluetooth.isEnabled=true
-    start btwlancoex
     write /sys/class/bluetooth/hci0/idle_timeout 7000
 
 #LG_UPDATE_START :  move to init.zetaw.bt_qct.rc to seperate vendor's resource 20140108, [START]
@@ -380,24 +367,10 @@ on property:bluetooth.isEnabled=true
 on property:ro.bluetooth.ftm_enabled=true
     start ftmd
 
-service last_kmsg_backup /system/bin/sh /system/etc/last_kmsg_backup.sh
-    class main
-    disabled
-    oneshot
-
 service zetaw-c_core-sh /system/bin/sh /init.zetaw.class_core.sh
     class core
     user root
     oneshot
-
-service ril-qmi /system/bin/sh /init.zetaw.ril.sh
-    class main
-    user root
-    oneshot
-
-on property:vold.decrypt=trigger_restart_framework
-    start zetaw-c_main-sh
-    start config_bluetooth
 
 # Sensors only when wifi qmux gate is off (LTE sets ro.v4xx.wifi_qmux_gate=0;
 # wifi Phase0B sets =1 and skips — avoids CANNOT LINK abort storm).
@@ -611,12 +584,6 @@ service lowi-server /system/bin/lowi-server
     user gps
     group gps net_admin wifi inet qcom_diag
     disabled
-service fm_dl /system/bin/sh /system/etc/init.zetaw.fm.sh
-    class late_start
-    user root
-    group system fm_radio
-    disabled
-    oneshot
 
 service drmdiag /system/bin/drmdiagapp
     class late_start
@@ -642,27 +609,7 @@ service qcom-sensor-sh /system/bin/sh /init.zetaw-sensor.sh
     user root
     oneshot
 
-service zetaw-post-boot /system/bin/sh /system/etc/init.zetaw.post_boot.sh
-    class late_start
-    user root
-    disabled
-    oneshot
-
-service wifi-sdio-on /system/bin/sh /system/etc/init.zetaw.sdio.sh
-    class late_start
-    group wifi inet
-    disabled
-    oneshot
-
-service wifi-crda /system/bin/sh /system/etc/init.crda.sh
-   class late_start
-   user root
-   disabled
-   oneshot
-
-
 on enable-low-power
-    start zetaw-post-boot
     write /sys/devices/system/cpu/cpu1/online 1
     write /sys/devices/system/cpu/cpu2/online 1
     write /sys/devices/system/cpu/cpu3/online 1
@@ -831,9 +778,6 @@ on property:persist.sys.rootagent=1
     start rootagent
 on property:persist.sys.rootagent=0
     stop rootagent
-
-on property:ro.minios.enable=1
-    start zetaw-post-boot
 
 #touch firmware upgrade on hiddenmenu
 on property:sys.lge.touchfirmware.update=1

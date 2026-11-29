@@ -1,5 +1,4 @@
 import /init.zetaw.rc
-import /init.lge.early.rc
 import /init.lge.rc
 
 on early-init
