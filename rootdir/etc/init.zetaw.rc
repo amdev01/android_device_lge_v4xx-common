@@ -1043,3 +1043,17 @@ on property:service.bootanim.exit=1
     write /sys/module/cpu_boost/parameters/sync_threshold "998400"
     write /sys/module/cpu_boost/parameters/input_boost_freq "1190400"
     write /sys/module/cpu_boost/parameters/input_boost_ms "40"
+
+# Wifi SKUs (ro.radio.noril=true): MSS is DT-disabled, so system power_collapse
+# during suspend PS_HOLDs even with WCNSS keep-vote. Clear suspend PC/SPC after
+# the enable block above (same trigger, later in this file). Leave idle/retention.
+# LTE keeps suspend_enabled=1. Track 2 until a real PXO/RPM stand-in exists.
+on property:service.bootanim.exit=1 && property:ro.radio.noril=true
+    write /sys/module/msm_pm/modes/cpu0/power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu1/power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu2/power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu3/power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu0/standalone_power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu1/standalone_power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu2/standalone_power_collapse/suspend_enabled 0
+    write /sys/module/msm_pm/modes/cpu3/standalone_power_collapse/suspend_enabled 0
