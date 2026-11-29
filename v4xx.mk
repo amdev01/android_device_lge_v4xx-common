@@ -111,6 +111,20 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     Gello
 
+# microG + stores. The APKs and their Android.mk live in vendor/microg
+# (amdev01/v4xx-microg-prebuilts). GmsCore is privileged so it can hold
+# FAKE_PACKAGE_SIGNATURE from the frameworks/base fork. Aurora, F-Droid,
+# GsfProxy, and Spotco IR Remote are normal system apps.
+PRODUCT_PACKAGES += \
+    GmsCore \
+    GsfProxy \
+    AuroraStore \
+    FDroid \
+    IRRemote
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/microg/default-permissions/v4xx-microg.xml:system/etc/default-permissions/v4xx-microg.xml
+
 # GPS
 PRODUCT_PACKAGES += \
     gps.msm8226

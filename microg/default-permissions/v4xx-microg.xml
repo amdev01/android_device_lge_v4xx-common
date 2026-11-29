@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime grants for the shipped microG stack and the IR remote.
+     FAKE_PACKAGE_SIGNATURE is signature|privileged and is granted because
+     GmsCore is a priv-app; it is not a runtime permission. -->
+<exceptions>
+    <exception package="com.google.android.gms">
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false"/>
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false"/>
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false"/>
+        <permission name="android.permission.GET_ACCOUNTS" fixed="false"/>
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false"/>
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false"/>
+        <permission name="android.permission.RECEIVE_SMS" fixed="false"/>
+    </exception>
+    <exception package="us.spotco.ir_remote">
+        <permission name="android.permission.TRANSMIT_IR" fixed="false"/>
+    </exception>
+</exceptions>
