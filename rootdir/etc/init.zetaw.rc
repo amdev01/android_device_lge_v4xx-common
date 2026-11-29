@@ -1044,5 +1044,5 @@ on property:service.bootanim.exit=1
     write /sys/module/cpu_boost/parameters/input_boost_freq "1190400"
     write /sys/module/cpu_boost/parameters/input_boost_ms "40"
 
-# Track 2 (noril suspend PC=0) removed for CXO sleep-set hold HITL — wifi
-# keeps WCNSS "xo" prepared in cakekernel; retest system-PC with PC=1.
+# Wifi suspend-PC stay at 1 (zetaw enable above). CXO sleep-set stand-in is
+# cakekernel wcnss_xo_hold — do not re-add noril PC=0 without a new failure.
