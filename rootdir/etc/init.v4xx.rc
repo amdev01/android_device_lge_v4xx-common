@@ -123,10 +123,20 @@ service thermal-engine /system/bin/thermal-engine
    group root
    disabled
 
+# LTE: kernel download_mode defaults to 1 and modem restart_level to
+# SYSTEM (RESET_SOC). subsystem_restart("modem") then panic()s into
+# QHSUSB/EDL. Clear download mode, and keep the modem at RELATED so a
+# SIM reinsert restarts MPSS in place (subsystem_powerup) instead.
 on property:ro.product.device=v410
+    write /sys/module/restart/parameters/download_mode 0
+    write /sys/bus/msm_subsys/devices/subsys1/restart_level RELATED
+    write /sys/devices/fc880000.qcom,mss/subsys1/restart_level RELATED
     start thermal-engine
 
 on property:ro.product.device=v490
+    write /sys/module/restart/parameters/download_mode 0
+    write /sys/bus/msm_subsys/devices/subsys1/restart_level RELATED
+    write /sys/devices/fc880000.qcom,mss/subsys1/restart_level RELATED
     start thermal-engine
 
 # Phase 3B HITL (2026-11-27): download_mode=1 + SSR SYSTEM turns wifi qmux
@@ -183,9 +193,15 @@ service wcnss-service /system/bin/wcnss_service
     oneshot
 
 # SIM hot-insert recovery: tablets lack UIM card-detect; after remove/reinsert
-# the modem leaves the slot powered down. Restarting MPSS re-inits UIM (HITL
-# 2026-11-14: echo restart > .../msm_subsys/modem → READY). Trigger with
-# `setprop sys.radio.modem_ssr 1` or /system/bin/v4xx-sim-ssr (LTE SKUs).
+# the modem leaves the slot powered down. In-place MPSS restart re-inits UIM
+# (HITL 2026-11-14: subsystem_powerup modem → READY).
+# 2026-11-29: the same write with restart_level SYSTEM + download_mode 1
+# panics into EDL. Force RELATED and download_mode 0 again here, because
+# init.zetaw.rc sets SYSTEM when persist.service.ssr_dump.ssr=0.
+# Trigger: setprop sys.radio.modem_ssr 1, or /system/bin/v4xx-sim-ssr.
 on property:sys.radio.modem_ssr=1
+    write /sys/module/restart/parameters/download_mode 0
+    write /sys/bus/msm_subsys/devices/subsys1/restart_level RELATED
+    write /sys/devices/fc880000.qcom,mss/subsys1/restart_level RELATED
     write /sys/kernel/debug/msm_subsys/modem restart
     setprop sys.radio.modem_ssr 0
