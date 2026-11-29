@@ -108,21 +108,12 @@ service timepersist /system/bin/timepersist restore
    oneshot
    seclabel u:r:timepersist:s0
 
-# Userspace mpdecision hotplugs via /sys/.../cpuN/online. On wifi SKUs
-# (MSS off) cpu_down can hang ("CPU didn't collapse"), hold
-# cpu_add_remove_lock, and deadlock PM suspend → Watchdog blank.
-# Keep mpdecision for LTE only.
+# mpdecision on all SKUs again (wifi was gated off during Watchdog-blank
+# bisect). Re-test with CXO xo hold + PC=1 before claiming it must stay off.
 service mpdecision /system/bin/mpdecision --avg_comp
    class late_start
    user root
    group system
-   disabled
-
-on property:ro.product.device=v410
-    start mpdecision
-
-on property:ro.product.device=v490
-    start mpdecision
 
 # thermal-engine needs live QMI qmux. Phase3B: wifi is safe with download_mode=0
 # + SSR RELATED; start on all four SKUs.
