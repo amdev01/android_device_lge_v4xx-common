@@ -181,12 +181,14 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 ifeq ($(WITH_TWRP),true)
 # TWRP-Specific
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery/root/twrp.fstab:recovery/root/etc/twrp.fstab
-TW_DEVICE_VERSION=1
+TW_DEVICE_VERSION := 2
 RECOVERY_VARIANT := twrp
 TW_THEME := portrait_hdpi
 BOARD_SUPPRESS_SECURE_ERASE := true
 RECOVERY_SDCARD_ON_DATA := true
+# No fastboot. Download is LG LAF (reboot reason "download"), not EDL.
 TW_NO_REBOOT_BOOTLOADER := true
+TW_HAS_DOWNLOAD_MODE := true
 TW_INCLUDE_CRYPTO := true
 TW_NO_USB_STORAGE := true
 TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
