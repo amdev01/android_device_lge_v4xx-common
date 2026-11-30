@@ -157,6 +157,13 @@ on property:ro.product.device=v480
     write /sys/bus/msm_subsys/devices/subsys3/restart_level RELATED
     start thermal-engine
 
+# Wi-Fi SKUs have no modem, so gsm.version.baseband stays empty.
+# Aurora Store rejects a device profile with a blank Build.RADIO and
+# substitutes a Pixel 9a (arm64-v8a, API 35). A placeholder keeps the
+# real armeabi-v7a / API 25 profile. LTE sets the real baseband itself.
+on property:ro.radio.noril=true
+    setprop gsm.version.baseband unknown
+
 on property:sys.boot_completed=1
     # Set up KSM
     write /sys/kernel/mm/ksm/deferred_timer 1
