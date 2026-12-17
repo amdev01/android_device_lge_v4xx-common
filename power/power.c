@@ -37,6 +37,7 @@
 #include <fcntl.h>
 #include <dlfcn.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #define LOG_TAG "QCOM PowerHAL"
 #include <utils/Log.h>
@@ -233,6 +234,47 @@ int __attribute__ ((weak)) get_number_of_profiles()
 #ifdef SET_INTERACTIVE_EXT
 extern void cm_power_set_interactive_ext(int on);
 #endif
+
+ssize_t v4xx_get_number_of_platform_modes(struct power_module *module);
+int v4xx_get_voter_list(struct power_module *module, size_t *voter);
+int v4xx_get_platform_low_power_stats(struct power_module *module,
+        power_state_platform_sleep_state_t *list);
+
+/* init.zetaw.rc enable-low-power profile. Screen-on rewrites every
+ * interactive node so a hint cannot leave a different bin. Screen-off
+ * only lowers hispeed and the target-load breakpoints. */
+static void write_interactive_node(const char *name, const char *value)
+{
+    char path[128];
+
+    snprintf(path, sizeof(path),
+            "/sys/devices/system/cpu/cpufreq/interactive/%s", name);
+    if (access(path, F_OK) != 0)
+        return;
+    sysfs_write(path, (char *)value);
+}
+
+static void v4xx_apply_interactive_profile(int on)
+{
+    if (on) {
+        write_interactive_node("above_hispeed_delay",
+                "20000 1401600:40000 1593600:20000");
+        write_interactive_node("go_hispeed_load", "90");
+        write_interactive_node("hispeed_freq", "1190400");
+        write_interactive_node("io_is_busy", "0");
+        write_interactive_node("target_loads", "85 1401600:90 1593600:85");
+        write_interactive_node("min_sample_time", "40000");
+        write_interactive_node("timer_rate", "30000");
+        write_interactive_node("sampling_down_factor", "100000");
+        write_interactive_node("timer_slack", "30000");
+        write_interactive_node("up_threshold_any_cpu_load", "50");
+        write_interactive_node("sync_freq", "1036800");
+        write_interactive_node("up_threshold_any_cpu_freq", "998400");
+    } else {
+        write_interactive_node("hispeed_freq", "787200");
+        write_interactive_node("target_loads", "95 787200:98");
+    }
+}
 
 void set_interactive(struct power_module *module, int on)
 {
@@ -439,6 +481,7 @@ void set_interactive(struct power_module *module, int on)
     }
 
 out:
+    v4xx_apply_interactive_profile(on);
     pthread_mutex_unlock(&hint_mutex);
 }
 
@@ -466,7 +509,7 @@ int get_feature(struct power_module *module __unused, feature_t feature)
 struct power_module HAL_MODULE_INFO_SYM = {
     .common = {
         .tag = HARDWARE_MODULE_TAG,
-        .module_api_version = POWER_MODULE_API_VERSION_0_3,
+        .module_api_version = POWER_MODULE_API_VERSION_0_5,
         .hal_api_version = HARDWARE_HAL_API_VERSION,
         .id = POWER_HARDWARE_MODULE_ID,
         .name = "QCOM Power HAL",
@@ -478,5 +521,8 @@ struct power_module HAL_MODULE_INFO_SYM = {
     .powerHint = power_hint,
     .setInteractive = set_interactive,
     .setFeature = set_feature,
-    .getFeature = get_feature
+    .getFeature = get_feature,
+    .get_number_of_platform_modes = v4xx_get_number_of_platform_modes,
+    .get_platform_low_power_stats = v4xx_get_platform_low_power_stats,
+    .get_voter_list = v4xx_get_voter_list
 };

@@ -1,11 +1,6 @@
 LOCAL_PATH := $(call my-dir)
 
-# Hey Mr. Make Author, DIAF PLX
-ifeq ($(TARGET_POWERHAL_VARIANT),qcom)
-USE_ME := true
-endif
-
-ifneq (,$(filter true,$(USE_ME) $(WITH_QC_PERF)))
+ifeq ($(TARGET_POWERHAL_VARIANT),v4xx)
 
 # HAL module implemenation stored in
 # hw/<POWERS_HARDWARE_MODULE_ID>.<ro.hardware>.so
@@ -14,7 +9,7 @@ include $(CLEAR_VARS)
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_PROPRIETARY_MODULE := true
 LOCAL_SHARED_LIBRARIES := liblog libcutils libdl
-LOCAL_SRC_FILES := power.c metadata-parser.c utils.c list.c hint-data.c
+LOCAL_SRC_FILES := power.c power-rpm-stats.c metadata-parser.c utils.c list.c hint-data.c
 
 ifneq ($(BOARD_POWER_CUSTOM_BOARD_LIB),)
   LOCAL_WHOLE_STATIC_LIBRARIES += $(BOARD_POWER_CUSTOM_BOARD_LIB)
@@ -101,4 +96,4 @@ endif
 LOCAL_MODULE_TAGS := optional
 include $(BUILD_SHARED_LIBRARY)
 
-endif # TARGET_POWERHAL_VARIANT == qcom || WITH_QC_PERF
+endif # TARGET_POWERHAL_VARIANT == v4xx

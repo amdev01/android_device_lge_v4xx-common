@@ -110,8 +110,8 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
 BOARD_FLASH_BLOCK_SIZE := 131072
 TARGET_USERIMAGES_USE_F2FS := true
 
-# Power
-TARGET_POWERHAL_VARIANT := qcom
+# Power — device-local copy of the Lineage qcom HAL in power/.
+TARGET_POWERHAL_VARIANT := v4xx
 
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
