@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Runtime grants for the shipped microG stack, IR remote, Fennec, and NewPipe.
+<!-- Runtime grants for the shipped microG stack, Fennec, and NewPipe.
      FAKE_PACKAGE_SIGNATURE is signature|privileged and is granted because
-     GmsCore is a priv-app; it is not a runtime permission. -->
+     GmsCore is a priv-app; it is not a runtime permission.
+     TRANSMIT_IR is protectionLevel normal. grantRuntimePermission() throws
+     on it and aborts the rest of PackageManagerService.systemReady(), so
+     IRRemote is left to the install-time grant. -->
 <exceptions>
     <exception package="com.google.android.gms">
         <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false"/>
@@ -11,9 +14,6 @@
         <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false"/>
         <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false"/>
         <permission name="android.permission.RECEIVE_SMS" fixed="false"/>
-    </exception>
-    <exception package="us.spotco.ir_remote">
-        <permission name="android.permission.TRANSMIT_IR" fixed="false"/>
     </exception>
     <exception package="org.mozilla.fennec_fdroid">
         <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false"/>
