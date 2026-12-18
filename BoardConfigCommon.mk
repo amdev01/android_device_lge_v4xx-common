@@ -124,6 +124,9 @@ BOARD_SUPPRESS_EMMC_WIPE := true
 BOARD_USE_CUSTOM_RECOVERY_FONT := \"roboto_23x41.h\"
 TARGET_RECOVERY_FSTAB := device/lge/v4xx-common/rootdir/etc/fstab.v4xx
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+# Per-device trees have no recovery/root. Pack the common one, which
+# holds init.recovery.v4xx.rc and the double-tap helper.
+TARGET_RECOVERY_DEVICE_DIRS += device/lge/v4xx-common
 TARGET_USERIMAGES_USE_EXT4 := true
 
 # RIL — rild from CAF (TARGET_RIL_VARIANT); libril from device/lge/v4xx-common/libril
@@ -181,7 +184,7 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 ifeq ($(WITH_TWRP),true)
 # TWRP-Specific
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/recovery/root/twrp.fstab:recovery/root/etc/twrp.fstab
-TW_DEVICE_VERSION := 2
+TW_DEVICE_VERSION := 3
 RECOVERY_VARIANT := twrp
 TW_THEME := portrait_hdpi
 BOARD_SUPPRESS_SECURE_ERASE := true

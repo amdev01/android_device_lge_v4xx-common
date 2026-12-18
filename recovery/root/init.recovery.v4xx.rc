@@ -1,0 +1,12 @@
+# ro.hardware is v4xx (androidboot.hardware=v4xx), so recovery init
+# imports this file and not init.recovery.qcom.rc.
+
+on property:init.svc.recovery=running
+    start twrp_dt2w
+
+# Arm knock-on once the Atmel node exists. Screen blank later sends
+# FB_BLANK_POWERDOWN, and the driver reports the double tap as KEY_POWER,
+# which the TWRP theme already binds to togglebacklight.
+service twrp_dt2w /sbin/twrp-dt2w.sh
+    disabled
+    oneshot
