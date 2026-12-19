@@ -26,7 +26,8 @@ TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_MEMCPY_BASE_OPT_DISABLE := true
+# Cortex-A7 libc already selects arch-arm/cortex-a7/bionic/memcpy.S.
+# TARGET_CPU_MEMCPY_BASE_OPT_DISABLE only applied to the old krait variant.
 TARGET_CPU_VARIANT := cortex-a7
 
 # Bluetooth
