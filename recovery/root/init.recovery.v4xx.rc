@@ -12,6 +12,11 @@ on property:init.svc.recovery=running
 # Arm knock-on once the Atmel node exists. Screen blank later sends
 # FB_BLANK_POWERDOWN, and the driver reports the double tap as KEY_POWER,
 # which the TWRP theme already binds to togglebacklight.
+# seclabel is required: /sbin is labeled rootfs, and enforcing init cannot
+# execute_no_trans that script. Recovery may run it and write sysfs.
+# TWRP set_permissive starts in the same boot window and is too late for a
+# oneshot service that already failed.
 service twrp_dt2w /sbin/twrp-dt2w.sh
     disabled
     oneshot
+    seclabel u:r:recovery:s0
