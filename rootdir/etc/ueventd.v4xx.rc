@@ -28,11 +28,11 @@
 # the DIAG device node is not world writable/readable.
 /dev/diag                 0660   system     qcom_diag
 
-/dev/genlock              0666   system     system
-/dev/kgsl                 0666   system     system
-/dev/kgsl-3d0             0666   system     system
-/dev/kgsl-2d0             0666   root       root
-/dev/kgsl-2d1             0666   root       root
+/dev/genlock              0660   system     graphics
+/dev/kgsl                 0660   system     graphics
+/dev/kgsl-3d0             0660   system     graphics
+/dev/kgsl-2d0             0660   system     graphics
+/dev/kgsl-2d1             0660   system     graphics
 /dev/ion                  0664   system     system
 /dev/rtc0                 0600   system     system
 /dev/smd0                 0660   system     system
