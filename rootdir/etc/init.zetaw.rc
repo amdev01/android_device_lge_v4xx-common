@@ -620,12 +620,12 @@ on enable-low-power
     write /sys/devices/system/cpu/cpu2/cpufreq/scaling_governor "interactive"
     write /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor "interactive"
 
-    # Interactive tuned to real 8226/8926 bins (max ~1593600; drop phantom 1.7/1.8G)
-    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay "20000 1401600:40000 1593600:20000"
+    # Speed-bin 0 OPPs stop at 1190400. Keep the breakpoints on 1094400/1190400.
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay "20000 1094400:40000 1190400:20000"
     write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 90
     write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 1190400
     write /sys/devices/system/cpu/cpufreq/interactive/io_is_busy 0
-    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "85 1401600:90 1593600:85"
+    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "85 1094400:90 1190400:85"
     write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 40000
     write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 30000
     write /sys/devices/system/cpu/cpufreq/interactive/sampling_down_factor 100000

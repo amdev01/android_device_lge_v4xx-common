@@ -258,11 +258,11 @@ static void v4xx_apply_interactive_profile(int on)
 {
     if (on) {
         write_interactive_node("above_hispeed_delay",
-                "20000 1401600:40000 1593600:20000");
+                "20000 1094400:40000 1190400:20000");
         write_interactive_node("go_hispeed_load", "90");
         write_interactive_node("hispeed_freq", "1190400");
         write_interactive_node("io_is_busy", "0");
-        write_interactive_node("target_loads", "85 1401600:90 1593600:85");
+        write_interactive_node("target_loads", "85 1094400:90 1190400:85");
         write_interactive_node("min_sample_time", "40000");
         write_interactive_node("timer_rate", "30000");
         write_interactive_node("sampling_down_factor", "100000");
