@@ -65,9 +65,12 @@ static struct hw_module_methods_t power_module_methods = {
 
 static pthread_mutex_t hint_mutex = PTHREAD_MUTEX_INITIALIZER;
 
+static void v4xx_apply_interactive_profile(int on);
+
 static void power_init(__attribute__((unused))struct power_module *module)
 {
     ALOGI("QCOM power HAL initing.");
+    v4xx_apply_interactive_profile(1);
 }
 
 static void process_video_decode_hint(void *metadata)
