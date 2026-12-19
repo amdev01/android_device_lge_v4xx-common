@@ -631,7 +631,7 @@ on enable-low-power
     write /sys/devices/system/cpu/cpufreq/interactive/sampling_down_factor 100000
     write /sys/devices/system/cpu/cpufreq/interactive/timer_slack 30000
     write /sys/devices/system/cpu/cpufreq/interactive/up_threshold_any_cpu_load 50
-    write /sys/devices/system/cpu/cpufreq/interactive/sync_freq 1036800
+    write /sys/devices/system/cpu/cpufreq/interactive/sync_freq 998400
     write /sys/devices/system/cpu/cpufreq/interactive/up_threshold_any_cpu_freq 998400
 
     # Interactive tunables are created 0644 root:root. power.msm8226.so

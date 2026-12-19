@@ -268,7 +268,7 @@ static void v4xx_apply_interactive_profile(int on)
         write_interactive_node("sampling_down_factor", "100000");
         write_interactive_node("timer_slack", "30000");
         write_interactive_node("up_threshold_any_cpu_load", "50");
-        write_interactive_node("sync_freq", "1036800");
+        write_interactive_node("sync_freq", "998400");
         write_interactive_node("up_threshold_any_cpu_freq", "998400");
     } else {
         write_interactive_node("hispeed_freq", "787200");

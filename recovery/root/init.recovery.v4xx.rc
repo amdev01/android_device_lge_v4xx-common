@@ -1,7 +1,12 @@
 # ro.hardware is v4xx (androidboot.hardware=v4xx), so recovery init
 # imports this file and not init.recovery.qcom.rc.
+# Keep the interactive breakpoints on OPPs that exist on speed-bin 0.
 
 on property:init.svc.recovery=running
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay "20000 1094400:40000 1190400:20000"
+    write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 1190400
+    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "85 1094400:90 1190400:70"
+    write /sys/devices/system/cpu/cpufreq/interactive/sync_freq 998400
     start twrp_dt2w
 
 # Arm knock-on once the Atmel node exists. Screen blank later sends
