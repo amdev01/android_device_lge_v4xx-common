@@ -2,8 +2,10 @@ allow init debugfs:dir mounton;
 
 # LG SwIRRC — chmod/chown poke + misc from init.*.rc
 allow init irrc_device:chr_file { getattr setattr };
-allow init sw_irrc_debugfs:dir search;
-allow init sw_irrc_debugfs:file { getattr setattr };
+allow init sw_irrc_debugfs:dir { getattr search setattr relabelto };
+allow init sw_irrc_debugfs:file { getattr setattr relabelto };
+allow init debugfs:dir relabelfrom;
+allow init debugfs:file relabelfrom;
 
 # Modem SSR for SIM recover (init.v4xx.rc write .../msm_subsys/modem)
 allow init debugfs:file write;

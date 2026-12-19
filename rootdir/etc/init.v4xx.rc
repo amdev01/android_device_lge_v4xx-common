@@ -55,6 +55,7 @@ on boot
    chmod 0660 /dev/msm_IRRC_pcm_dec
    chown system system /sys/kernel/debug/sw_irrc/poke
    chmod 0660 /sys/kernel/debug/sw_irrc/poke
+   restorecon_recursive /sys/kernel/debug/sw_irrc
 
    # Touch
    chmod 664 /sys/devices/virtual/input/lge_touch/touch_gesture
