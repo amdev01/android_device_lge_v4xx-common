@@ -6,4 +6,6 @@
     <string name="recover">Recover</string>
     <string name="cancel">Cancel</string>
     <string name="triggered">Modem restart requested…</string>
+    <string name="notify_title">SIM not recognised</string>
+    <string name="notify_text">Tap to restart the modem and recover the SIM.</string>
 </resources>
