@@ -12,6 +12,7 @@ LOCAL_SRC_FILES:= \
     ril_event.cpp \
     RilSocket.cpp \
     RilSapSocket.cpp \
+    lge_qcril_dms_baseband.cpp \
 
 LOCAL_SHARED_LIBRARIES := \
     liblog \
@@ -20,6 +21,7 @@ LOCAL_SHARED_LIBRARIES := \
     libcutils \
     libhardware_legacy \
     librilutils \
+    libdl \
 
 LOCAL_STATIC_LIBRARIES := \
     libprotobuf-c-nano-enable_malloc \

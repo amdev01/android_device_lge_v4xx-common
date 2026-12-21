@@ -5022,12 +5022,17 @@ static void startListen(RIL_SOCKET_ID socket_id, SocketListenParam* socket_liste
     rilEventAddWakeup (socket_listen_p->listen_event);
 }
 
+extern "C" void lge_qcril_redirect_baseband(void);
+
 extern "C" void
 RIL_register (const RIL_RadioFunctions *callbacks) {
     int ret;
     int flags;
 
     RLOGI("SIM_COUNT: %d", SIM_COUNT);
+
+    /* KK QCRIL request 51 hits VSS first. Point that slot at the DMS handler. */
+    lge_qcril_redirect_baseband();
 
     if (callbacks == NULL) {
         RLOGE("RIL_register: RIL_RadioFunctions * null");
