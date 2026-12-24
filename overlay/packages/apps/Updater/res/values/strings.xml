@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Fallback if cm.updater.uri is empty. {type} is unofficial on these builds. -->
+    <string name="updater_server_url" translatable="false">https://amdev01.github.io/v4xx-releases/api/v1/{device}/{type}.json</string>
+    <!-- Per-device changelog page for the Updater menu. -->
+    <string name="menu_changelog_url" translatable="false">https://amdev01.github.io/v4xx-releases/changelog/<xliff:g id="device_name">%1$s</xliff:g>.html</string>
+</resources>

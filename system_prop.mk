@@ -102,3 +102,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
     wlan.driver.config=/system/etc/wifi/WCNSS_qcom_cfg.ini
+
+# Unofficial OTA. {device} is v400/v410/v480/v490; {type} is unofficial.
+# Static GitHub Pages files cannot use the Lineage {incr} path segment.
+PRODUCT_PROPERTY_OVERRIDES += \
+    cm.updater.uri=https://amdev01.github.io/v4xx-releases/api/v1/{device}/{type}.json
