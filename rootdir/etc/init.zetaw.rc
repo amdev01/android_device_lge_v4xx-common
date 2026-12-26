@@ -909,7 +909,7 @@ on property:persist.service.ssr_dump.ssr=1
     write /sys/devices/fc880000.qcom,mss/subsys1/restart_level RELATED
 
 on property:persist.service.ssr_dump.ssr=0
-    write /sys/devices/fc880000.qcom,mss/subsys1/restart_level SYSTEM 
+    write /sys/devices/fc880000.qcom,mss/subsys1/restart_level RELATED 
 
 service moca_service /system/bin/moca -s
     class late_start
